@@ -70,3 +70,11 @@ html{scroll-behavior:smooth}
 .inquiry-direct a{border-bottom:1px solid #7b7168;overflow-wrap:anywhere}
 .inquiry-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 @media(max-width:640px){.inquiry-fields{grid-template-columns:1fr;gap:20px}.inquiry-wide{grid-column:auto}.contact-card{padding:55px 7%}.inquiry-form{margin-top:30px}}
+
+/* Contact form network status and reliable email fallback */
+.inquiry-status{max-width:620px;padding:15px 18px;margin:22px auto 0;text-align:center;border:1px solid #c6b8aa;color:#453c34;font-size:13px;line-height:1.65}
+.inquiry-status.inquiry-error{border-color:#b7806e;color:#783e30}
+.inquiry-status.inquiry-success{border-color:#9d9a7a;color:#4f523c}
+.inquiry-status[hidden],.inquiry-fallback[hidden]{display:none!important}
+.inquiry-fallback{display:block;width:max-content;max-width:100%;margin:19px auto 0;padding-bottom:5px;border-bottom:1px solid currentColor;color:#302822;letter-spacing:.08em;text-transform:uppercase;font-size:11px;font-weight:600;text-align:center}
+.inquiry-submit:disabled{opacity:.72;cursor:wait}
