@@ -29,11 +29,8 @@
       <p class="eyebrow dark">START YOUR INQUIRY</p>
       <h2>Tell me about<br><em>your story.</em></h2>
       <p>Every story deserves to be remembered. Share a few details below, and I'll be in touch to talk about your session.</p>
-      <form id="contact-inquiry-form" class="inquiry-form" action="https://formsubmit.co/kelcilangleyphotography@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New Photography Inquiry — Kelci Langley Photography">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://www.kelcilangleyphotography.com/thanks.html">
-        <div class="inquiry-honeypot" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" name="_honey" type="text" autocomplete="off" tabindex="-1"></div>
+      <form id="contact-inquiry-form" class="inquiry-form" action="mailto:kelcilangleyphotography@gmail.com?subject=Photography%20Inquiry" method="POST" enctype="text/plain" data-formspree-endpoint="">
+        <div class="inquiry-honeypot" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" name="_gotcha" type="text" autocomplete="off" tabindex="-1"></div>
         <div class="inquiry-fields">
           <div class="inquiry-field"><label for="contact-name">Your name <span aria-hidden="true">*</span></label><input id="contact-name" name="name" type="text" autocomplete="name" required placeholder="First and last name"></div>
           <div class="inquiry-field"><label for="contact-email">Email address <span aria-hidden="true">*</span></label><input id="contact-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
@@ -43,10 +40,10 @@
           <div class="inquiry-field"><label for="contact-location">Location or venue <span class="optional">(optional)</span></label><input id="contact-location" name="location_or_venue" type="text" placeholder="City, venue or location"></div>
           <div class="inquiry-field inquiry-wide"><label for="contact-message">Tell me about your plans <span aria-hidden="true">*</span></label><textarea id="contact-message" name="message" rows="6" required placeholder="Tell me a little about what you're envisioning, the people involved, or any questions you have."></textarea></div>
         </div>
-        <button type="submit" class="button dark-button inquiry-submit">Send my inquiry</button>
+        <button type="submit" class="button dark-button inquiry-submit">Prepare my email inquiry</button>
         <p id="inquiry-status" class="inquiry-status" role="status" aria-live="polite" hidden></p>
-        <a id="inquiry-fallback" class="inquiry-fallback" href="mailto:kelcilangleyphotography@gmail.com?subject=Photography%20Inquiry" hidden>Email Kelci instead</a>
-        <p class="inquiry-note">Please don't include payment or other sensitive information. If the form can't confirm your submission, you can contact Kelci by email instead.</p>
+        <a id="inquiry-fallback" class="inquiry-fallback" href="mailto:kelcilangleyphotography@gmail.com?subject=Photography%20Inquiry" hidden>Open my email draft</a>
+        <p class="inquiry-note">Online inquiry delivery is being connected. For now, this form prepares an email for you to send. Please don't include payment or other sensitive information.</p>
       </form>
       <p class="inquiry-direct">Prefer to email directly? <a href="mailto:kelcilangleyphotography@gmail.com?subject=Photography%20Inquiry">kelcilangleyphotography@gmail.com</a></p>
       
