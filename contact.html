@@ -1,26 +1,57 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Inquire with Kelci Langley Photography about wedding, engagement, family, maternity and lifestyle sessions in North Carolina and beyond.">
 <title>Contact | Kelci Langley Photography</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body class="inner-page">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="inner-page">
 <header class="site-header">
   <a class="brand brand-logo" href="index.html"><img src="images/kelci-logo-new.png" alt="Kelci Langley Photography"></a>
-  <button class="menu" aria-label="Open menu">☰</button>
+  <button class="menu" aria-label="Open menu" aria-expanded="false">☰</button>
   <nav>
     <a href="portfolio.html">Portfolio</a><a href="index.html#about">About</a>
     <a href="investment.html">Investment</a><a href="contact.html">Contact</a>
-    <a class="nav-cta" href="mailto:kelcilangleyphotography@gmail.com?subject=Photography%20Inquiry">Inquire</a>
+    <a class="nav-cta" href="contact.html">Inquire</a>
   </nav>
 </header>
 <main>
-<section class="page-hero"><div><p class="eyebrow">GET IN TOUCH</p><h1>Let's make something<br><em>worth remembering.</em></h1><p>I'd love to hear what you're planning.</p></div></section>
-<section class="contact-page">
-<div class="contact-card"><p class="eyebrow dark">START YOUR INQUIRY</p><h2>Tell me about<br><em>your story.</em></h2>
-<p>For this preview, the button opens Kelci's current business email. We can replace this with a proper inquiry form before launch.</p>
-<a class="button dark-button" href="mailto:kelcilangleyphotography@gmail.com?subject=Photography%20Inquiry">Email Kelci</a>
-<a class="text-link client-gallery" href="https://kelcilangleyphotography.mypixieset.com/">Already a client? Open your gallery →</a>
-</div></section>
+  <section class="page-hero">
+    <div><p class="eyebrow">GET IN TOUCH</p><h1>Let's make something<br><em>worth remembering.</em></h1><p>I'd love to hear what you're planning.</p></div>
+  </section>
+  <section class="contact-page">
+    <div class="contact-card">
+      <p class="eyebrow dark">START YOUR INQUIRY</p>
+      <h2>Tell me about<br><em>your story.</em></h2>
+      <p>Every story deserves to be remembered. Share a few details below, and I'll be in touch to talk about your session.</p>
+      <form class="inquiry-form" action="https://formsubmit.co/kelcilangleyphotography@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New Photography Inquiry — Kelci Langley Photography">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://www.kelcilangleyphotography.com/thanks.html">
+        <div class="inquiry-honeypot" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" name="_honey" type="text" autocomplete="off" tabindex="-1"></div>
+        <div class="inquiry-fields">
+          <div class="inquiry-field"><label for="contact-name">Your name <span aria-hidden="true">*</span></label><input id="contact-name" name="name" type="text" autocomplete="name" required placeholder="First and last name"></div>
+          <div class="inquiry-field"><label for="contact-email">Email address <span aria-hidden="true">*</span></label><input id="contact-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+          <div class="inquiry-field"><label for="contact-phone">Phone number <span class="optional">(optional)</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555"></div>
+          <div class="inquiry-field"><label for="contact-session">I'm interested in <span aria-hidden="true">*</span></label><select id="contact-session" name="session_type" required><option value="" selected disabled>Select a session</option><option>Wedding photography</option><option>Engagement / couples</option><option>Family / lifestyle</option><option>Maternity</option><option>Graduation</option><option>Other</option></select></div>
+          <div class="inquiry-field"><label for="contact-date">Preferred date <span class="optional">(if known)</span></label><input id="contact-date" name="preferred_date" type="date"></div>
+          <div class="inquiry-field"><label for="contact-location">Location or venue <span class="optional">(optional)</span></label><input id="contact-location" name="location_or_venue" type="text" placeholder="City, venue or location"></div>
+          <div class="inquiry-field inquiry-wide"><label for="contact-message">Tell me about your plans <span aria-hidden="true">*</span></label><textarea id="contact-message" name="message" rows="6" required placeholder="Tell me a little about what you're envisioning, the people involved, or any questions you have."></textarea></div>
+        </div>
+        <button type="submit" class="button dark-button inquiry-submit">Send my inquiry</button>
+        <p class="inquiry-note">Your message is delivered to Kelci using FormSubmit. Please don't include payment or other sensitive information.</p>
+      </form>
+      <p class="inquiry-direct">Prefer to email directly? <a href="mailto:kelcilangleyphotography@gmail.com?subject=Photography%20Inquiry">kelcilangleyphotography@gmail.com</a></p>
+      <a class="text-link client-gallery" href="https://kelcilangleyphotography.mypixieset.com/">Already a client? Open your gallery →</a>
+    </div>
+  </section>
 </main>
-<footer><a class="brand brand-logo footer-logo" href="index.html"><img src="images/kelci-logo-new.png" alt="Kelci Langley Photography"></a><p>Burlington, North Carolina · Serving NC, VA & beyond</p><p>© <span id="year"></span> Kelci Langley Photography</p></footer>
-<script src="script.js"></script></body></html>
+<footer><a class="brand brand-logo footer-logo" href="index.html"><img src="images/kelci-logo-new.png" alt="Kelci Langley Photography"></a><p>Burlington, North Carolina · Serving NC, VA &amp; beyond</p><p>© <span id="year"></span> Kelci Langley Photography</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
