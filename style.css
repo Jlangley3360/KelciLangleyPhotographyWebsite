@@ -50,3 +50,23 @@ html{scroll-behavior:smooth}
 .site-header .brand-logo img{width:174px;height:94px}
 .wedding-investment{padding:120px 7%;overflow:hidden}.pricing-intro{max-width:720px;margin:0 auto 110px;text-align:center}.pricing-intro p:last-child{line-height:1.8;color:#665e57}.pricing-story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:7vw;align-items:center;max-width:1250px;margin:0 auto 130px}.pricing-right{grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr);margin-left:auto;transform:translateX(4%)}.pricing-left{transform:translateX(-3%)}.pricing-photo img{width:100%;height:690px;object-fit:cover;display:block}.pricing-story:nth-of-type(3) .pricing-photo img{height:600px}.pricing-copy{padding:40px 0}.pricing-copy span{font-size:10px;letter-spacing:.24em;color:#82776e}.pricing-copy h3{font:normal clamp(46px,5vw,72px)/1 Italiana,serif;margin:18px 0}.pricing-copy strong{display:block;font:normal 28px Italiana,serif;margin-bottom:28px}.pricing-copy p{font-size:14px;line-height:2;color:#5f5852}.pricing-copy small{font-size:10px;letter-spacing:.08em;color:#776e66}.addons{max-width:780px;margin:10px auto 0;text-align:center;border-top:1px solid #bcb2a8;padding-top:90px}.addons h2{font-size:clamp(50px,6vw,76px)}.addons>p:not(.eyebrow){line-height:2;color:#5f5852}.addons em{color:#776e66}.footer-logo img{width:132px;height:76px}
 @media(max-width:800px){.site-header .brand-logo img{width:140px;height:78px}.pricing-story,.pricing-right,.pricing-left{grid-template-columns:1fr;gap:30px;transform:none;margin-bottom:90px}.pricing-right .pricing-copy{order:2}.pricing-right .pricing-photo{order:1}.pricing-photo img,.pricing-story:nth-of-type(3) .pricing-photo img{height:auto;max-height:650px}.wedding-investment{padding:90px 6%}.pricing-intro{margin-bottom:70px}}
+
+
+/* Live inquiry form — editorial styling */
+.inquiry-form{max-width:620px;margin:36px auto 0;text-align:left}
+.inquiry-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+.inquiry-field{display:flex;flex-direction:column;gap:9px}
+.inquiry-field label{color:#3d342e;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.inquiry-field label .optional{font-size:10px;font-weight:400;letter-spacing:0;text-transform:none;color:#82766c}
+.inquiry-field input,.inquiry-field select,.inquiry-field textarea{width:100%;min-width:0;padding:15px 14px;background:#fffefa;border:1px solid #d2c8bd;border-radius:0;font:14px/1.5 "DM Sans",sans-serif;color:#302b27}
+.inquiry-field input::placeholder,.inquiry-field textarea::placeholder{color:#9b9086}
+.inquiry-field input:focus-visible,.inquiry-field select:focus-visible,.inquiry-field textarea:focus-visible{outline:2px solid #7b6553;outline-offset:2px}
+.inquiry-field textarea{min-height:160px;resize:vertical}
+.inquiry-wide{grid-column:1/-1}
+.inquiry-submit{display:block;margin:30px auto 0;cursor:pointer;font-family:"DM Sans",sans-serif;transition:background .2s ease}
+.inquiry-submit:hover{background:#514338;color:#fff}
+.contact-card .inquiry-note{font-size:11px!important;line-height:1.7!important;text-align:center;margin:16px auto!important;color:#7b7168!important}
+.contact-card .inquiry-direct{font-size:13px!important;line-height:1.8!important;margin:25px auto 0!important}
+.inquiry-direct a{border-bottom:1px solid #7b7168;overflow-wrap:anywhere}
+.inquiry-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:640px){.inquiry-fields{grid-template-columns:1fr;gap:20px}.inquiry-wide{grid-column:auto}.contact-card{padding:55px 7%}.inquiry-form{margin-top:30px}}
