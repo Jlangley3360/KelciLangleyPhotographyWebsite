@@ -29,7 +29,7 @@
       <p class="eyebrow dark">START YOUR INQUIRY</p>
       <h2>Tell me about<br><em>your story.</em></h2>
       <p>Every story deserves to be remembered. Share a few details below, and I'll be in touch to talk about your session.</p>
-      <form id="contact-inquiry-form" class="inquiry-form" action="https://formspree.io/f/mdezwneo" method="POST" data-formspree-endpoint="https://formspree.io/f/mdezwneo">
+      <form id="contact-inquiry-form" class="inquiry-form" action="https://formspree.io/f/mdezwneo" method="POST">
         <div class="inquiry-honeypot" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" name="_gotcha" type="text" autocomplete="off" tabindex="-1"></div>
         <div class="inquiry-fields">
           <div class="inquiry-field"><label for="contact-name">Your name <span aria-hidden="true">*</span></label><input id="contact-name" name="name" type="text" autocomplete="name" required placeholder="First and last name"></div>
@@ -41,8 +41,6 @@
           <div class="inquiry-field inquiry-wide"><label for="contact-message">Tell me about your plans <span aria-hidden="true">*</span></label><textarea id="contact-message" name="message" rows="6" required placeholder="Tell me a little about what you're envisioning, the people involved, or any questions you have."></textarea></div>
         </div>
         <button type="submit" class="button dark-button inquiry-submit">Send my inquiry</button>
-        <p id="inquiry-status" class="inquiry-status" role="status" aria-live="polite" hidden></p>
-        <a id="inquiry-fallback" class="inquiry-fallback" href="mailto:kelcilangleyphotography@gmail.com?subject=Photography%20Inquiry" hidden>Open my email draft</a>
         <p class="inquiry-note">Your inquiry will be processed by Formspree. Please don't include payment or other sensitive information.</p>
       </form>
       <p class="inquiry-direct">Prefer to email directly? <a href="mailto:kelcilangleyphotography@gmail.com?subject=Photography%20Inquiry">kelcilangleyphotography@gmail.com</a></p>
@@ -51,6 +49,6 @@
   </section>
 </main>
 <footer><a class="brand brand-logo footer-logo" href="index.html"><img src="images/kelci-logo-new.png" alt="Kelci Langley Photography"></a><p>Burlington, North Carolina · Serving NC, VA &amp; beyond</p><p>© <span id="year"></span> Kelci Langley Photography</p></footer>
-<script src="script.js"></script>
+<script src="script.js?v=formspree-20261219"></script>
 </body>
 </html>
