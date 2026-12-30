@@ -164,7 +164,7 @@ html.kl-intro-active .kl-intro-particle{animation:kl-fairy-dust var(--length) ea
 @keyframes kl-fairy-dust{
   0%{opacity:0;transform:translate(14px,15px) scale(.2) rotate(-10deg)}
   35%{opacity:.95;transform:translate(0,0) scale(1) rotate(0deg)}
-  72%{opacity:.74;transform:translate(calc(var(--drift-x) * .55),calc(var(--drift-y) * .55)) scale(.82) rotate(24deg)}
+  72%{opacity:.74;transform:translate(var(--half-drift-x),var(--half-drift-y)) scale(.82) rotate(24deg)}
   100%{opacity:0;transform:translate(var(--drift-x),var(--drift-y)) scale(.35) rotate(50deg)}
 }
 @media(max-width:600px){
