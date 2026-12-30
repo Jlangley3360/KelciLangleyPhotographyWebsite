@@ -28,6 +28,8 @@
       particle.style.setProperty("--size", (i % 9 === 0 ? 5.5 : 1.7 + ((i * 13) % 7) * .42).toFixed(2) + "px");
       particle.style.setProperty("--drift-x", (((i * 19) % 55) - 27) + "px");
       particle.style.setProperty("--drift-y", (-15 - ((i * 11) % 39)) + "px");
+      particle.style.setProperty("--half-drift-x", ((((i * 19) % 55) - 27) * .55).toFixed(1) + "px");
+      particle.style.setProperty("--half-drift-y", ((-15 - ((i * 11) % 39)) * .55).toFixed(1) + "px");
       particle.style.setProperty("--delay", (.26 + ((i * 17) % 43) / 38).toFixed(2) + "s");
       particle.style.setProperty("--length", (1.65 + ((i * 7) % 16) / 16).toFixed(2) + "s");
       fragment.appendChild(particle);
