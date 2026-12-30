@@ -80,60 +80,98 @@ html{scroll-behavior:smooth}
 .inquiry-submit:disabled{opacity:.72;cursor:wait}
 
 
-/* Soft first-visit sparkle intro; preview with ?sparkle=1. */
+
+/* Fairytale welcome: understated magic dust and logo reveal, homepage only. */
 .kl-intro-splash{display:none}
 html.kl-intro-pending .kl-intro-splash{
-  position:fixed;inset:0;z-index:9999;
-  display:grid;place-items:center;background:#29251f;color:#f7f3ed;
-  opacity:1;pointer-events:none;
+  position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 48%,#49382d 0%,#29241f 53%,#1e1b19 100%);
+  color:#fff8ea;opacity:1;pointer-events:none;overflow:hidden;
 }
 html.kl-intro-active .kl-intro-splash{
-  animation:kl-intro-exit 2.65s ease-in-out both;
+  animation:kl-intro-exit 3.7s ease-in-out both;
 }
 .kl-intro-center{
-  width:min(420px,92vw);height:min(460px,78vh);
-  position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  position:relative;isolation:isolate;width:min(520px,96vw);height:min(510px,82vh);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
 }
+.kl-intro-halo{
+  position:absolute;inset:12% 13%;z-index:0;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(241,203,147,.18),rgba(227,188,127,.05) 42%,transparent 73%);
+  filter:blur(13px);opacity:0;
+}
+.kl-intro-swish{
+  position:absolute;z-index:2;left:9%;top:28%;width:82%;height:50%;opacity:0;
+  border-top:1px solid rgba(255,237,194,.55);border-radius:50%;
+  box-shadow:0 -13px 35px -23px rgba(255,221,150,.8);
+  transform:rotate(-25deg) scale(.65);
+}
+.kl-intro-dust{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.kl-intro-particle{
+  position:absolute;left:var(--px);top:var(--py);
+  width:var(--size);height:var(--size);border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 40% 38%,#fffdf2 0%,#ffe7b7 40%,#ddb87e 75%,transparent 100%);
+  box-shadow:0 0 7px 2px rgba(250,219,164,.25);
+  will-change:transform,opacity;
+}
+.kl-intro-glint{background:#fff4d3;box-shadow:0 0 12px 2px rgba(255,220,161,.36)}
+.kl-intro-glint::before,.kl-intro-glint::after{
+  content:"";position:absolute;left:50%;top:50%;border-radius:100%;
+  background:rgba(255,244,218,.88);transform:translate(-50%,-50%);
+}
+.kl-intro-glint::before{height:225%;width:1px}
+.kl-intro-glint::after{width:225%;height:1px}
 .kl-intro-logo{
-  width:clamp(170px,27vw,245px);height:auto;object-fit:contain;
-  filter:drop-shadow(0 3px 20px rgba(255,235,202,.15));
-  opacity:0;
+  position:relative;z-index:1;width:clamp(170px,28vw,242px);max-width:60vw;height:auto;
+  object-fit:contain;opacity:0;
+  filter:drop-shadow(0 6px 22px rgba(255,223,161,.18));
 }
 .kl-intro-caption{
-  margin:8px 0 0;color:#d2c6b5;
-  font:500 9px/1.5 "DM Sans",sans-serif;letter-spacing:.26em;text-align:center;opacity:0;
+  position:relative;z-index:4;margin:12px 0 0;color:#e9d8bd;
+  font:500 9px/1.6 "DM Sans",sans-serif;letter-spacing:.27em;
+  text-align:center;opacity:0;
 }
-.kl-intro-star{
-  position:absolute;left:var(--x);top:var(--y);width:var(--size);
-  height:var(--size);opacity:0;
-}
-html.kl-intro-active .kl-intro-logo{animation:kl-intro-logo 2.15s ease-out both}
-html.kl-intro-active .kl-intro-caption{animation:kl-intro-caption 2.3s ease both}
-html.kl-intro-active .kl-intro-star{animation:kl-intro-twinkle 1.65s ease-in-out var(--delay) both}
-.kl-intro-star::before,.kl-intro-star::after{
-  content:"";position:absolute;left:50%;top:50%;
-  transform:translate(-50%,-50%);background:#eadac0;border-radius:100%;
-}
-.kl-intro-star::before{width:2px;height:100%;box-shadow:0 0 10px 1px rgba(255,231,183,.34)}
-.kl-intro-star::after{height:2px;width:100%;box-shadow:0 0 10px 1px rgba(255,231,183,.34)}
+html.kl-intro-active .kl-intro-halo{animation:kl-fairy-glow 3.2s ease both}
+html.kl-intro-active .kl-intro-swish{animation:kl-fairy-swish 2.55s ease-in-out .30s both}
+html.kl-intro-active .kl-intro-logo{animation:kl-intro-logo 3.1s ease-out both}
+html.kl-intro-active .kl-intro-caption{animation:kl-intro-caption 3.1s ease both}
+html.kl-intro-active .kl-intro-particle{animation:kl-fairy-dust var(--length) ease-in-out var(--delay) both}
 @keyframes kl-intro-exit{
-  0%,72%{opacity:1;visibility:visible}
+  0%,80%{opacity:1;visibility:visible}
   100%{opacity:0;visibility:hidden}
 }
 @keyframes kl-intro-logo{
-  0%{opacity:0;transform:translateY(12px) scale(.92)}
-  35%,85%{opacity:1;transform:translateY(0) scale(1)}
-  100%{opacity:1;transform:translateY(0) scale(1.025)}
+  0%{opacity:0;transform:translateY(14px) scale(.90)}
+  30%{opacity:1;transform:translateY(0) scale(1)}
+  85%{opacity:1;transform:translateY(0) scale(1.015)}
+  100%{opacity:1;transform:translateY(0) scale(1.02)}
 }
 @keyframes kl-intro-caption{
-  0%,20%{opacity:0;transform:translateY(6px)}
-  45%,100%{opacity:1;transform:translateY(0)}
+  0%,25%{opacity:0;transform:translateY(9px)}
+  48%,100%{opacity:1;transform:translateY(0)}
 }
-@keyframes kl-intro-twinkle{
-  0%,100%{opacity:0;transform:scale(.45) rotate(0)}
-  45%{opacity:.88;transform:scale(1.06) rotate(45deg)}
+@keyframes kl-fairy-glow{
+  0%{opacity:0;transform:scale(.75)}
+  48%,85%{opacity:1;transform:scale(1.05)}
+  100%{opacity:.6;transform:scale(1.08)}
 }
-@media (prefers-reduced-motion:reduce){
+@keyframes kl-fairy-swish{
+  0%{opacity:0;transform:rotate(-36deg) scale(.7)}
+  28%{opacity:.3}
+  55%{opacity:.65;transform:rotate(-18deg) scale(1.06)}
+  100%{opacity:0;transform:rotate(-12deg) scale(1.1)}
+}
+@keyframes kl-fairy-dust{
+  0%{opacity:0;transform:translate(14px,15px) scale(.2) rotate(-10deg)}
+  35%{opacity:.95;transform:translate(0,0) scale(1) rotate(0deg)}
+  72%{opacity:.74;transform:translate(calc(var(--drift-x) * .55),calc(var(--drift-y) * .55)) scale(.82) rotate(24deg)}
+  100%{opacity:0;transform:translate(var(--drift-x),var(--drift-y)) scale(.35) rotate(50deg)}
+}
+@media(max-width:600px){
+  .kl-intro-center{width:min(420px,96vw);height:min(420px,75vh)}
+  .kl-intro-caption{font-size:8px;letter-spacing:.20em}
+}
+@media(prefers-reduced-motion:reduce){
   html.kl-intro-pending .kl-intro-splash,
   html.kl-intro-active .kl-intro-splash{display:none}
 }
