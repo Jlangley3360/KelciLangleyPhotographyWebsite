@@ -1,14 +1,35 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Wedding, engagement, family and lifestyle photography serving North Carolina, Virginia and beyond."><title>Kelci Langley Photography | NC Wedding & Lifestyle Photographer</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=kl-sparkle-20261229"><script>
-/* Play the entrance once per tab; use ?sparkle=1 to preview again. */
-(function(){
-  try {
-    var demo=new URLSearchParams(window.location.search).has("sparkle");
-    var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if(!reduced&&(demo||!sessionStorage.getItem("kl-intro-seen"))){
-      document.documentElement.classList.add("kl-intro-play");
-      sessionStorage.setItem("kl-intro-seen","1");
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Wedding, engagement, family and lifestyle photography serving North Carolina, Virginia and beyond."><title>Kelci Langley Photography | NC Wedding & Lifestyle Photographer</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=kl-sparkle-20261229b"><script>
+/* First homepage visit per tab; ?sparkle=1 always replays for testing. */
+(function () {
+  var preview = new URLSearchParams(window.location.search).has("sparkle");
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!preview) {
+    try { if (sessionStorage.getItem("kl-intro-seen")) return; } catch (_) {}
+  }
+  document.documentElement.classList.add("kl-intro-pending");
+  document.addEventListener("DOMContentLoaded", function () {
+    var splash = document.querySelector(".kl-intro-splash");
+    if (!splash) {
+      document.documentElement.classList.remove("kl-intro-pending");
+      return;
     }
-  } catch(e) { /* The normal site works even if storage is unavailable. */ }
+    var finished = false;
+    function closeIntro() {
+      if (finished) return;
+      finished = true;
+      document.documentElement.classList.remove("kl-intro-active", "kl-intro-pending");
+      try { sessionStorage.setItem("kl-intro-seen", "1"); } catch (_) {}
+    }
+    splash.addEventListener("animationend", function (event) {
+      if (event.target === splash && event.animationName === "kl-intro-exit") closeIntro();
+    });
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        document.documentElement.classList.add("kl-intro-active");
+      });
+    });
+    setTimeout(closeIntro, 3600);
+  }, { once: true });
 })();
 </script></head><body><div class="kl-intro-splash" aria-hidden="true">
   <div class="kl-intro-center">
