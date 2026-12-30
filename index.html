@@ -1,24 +1,44 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Wedding, engagement, family and lifestyle photography serving North Carolina, Virginia and beyond."><title>Kelci Langley Photography | NC Wedding & Lifestyle Photographer</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=kl-sparkle-20261229b"><script>
-/* First homepage visit per tab; ?sparkle=1 always replays for testing. */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Wedding, engagement, family and lifestyle photography serving North Carolina, Virginia and beyond."><title>Kelci Langley Photography | NC Wedding & Lifestyle Photographer</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=kl-fairytale-20261229"><script>
+/* Fairytale entrance: once per tab; ?sparkle=1 forces replay. */
 (function () {
-  var preview = new URLSearchParams(window.location.search).has("sparkle");
+  var replay = new URLSearchParams(window.location.search).has("sparkle");
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (!preview) {
-    try { if (sessionStorage.getItem("kl-intro-seen")) return; } catch (_) {}
+  if (!replay) {
+    try { if (sessionStorage.getItem("kl-fairytale-intro-seen-v1")) return; } catch (_) {}
   }
   document.documentElement.classList.add("kl-intro-pending");
   document.addEventListener("DOMContentLoaded", function () {
     var splash = document.querySelector(".kl-intro-splash");
-    if (!splash) {
+    var dust = document.querySelector(".kl-intro-dust");
+    if (!splash || !dust) {
       document.documentElement.classList.remove("kl-intro-pending");
       return;
     }
+    /* Deterministic golden dust spiral: no canvas, images, or external scripts. */
+    var fragment = document.createDocumentFragment();
+    for (var i = 0; i < 66; i++) {
+      var theta = i * 2.399963229728653;
+      var radius = Math.sqrt((i + .5) / 66);
+      var px = 50 + Math.cos(theta) * radius * 47;
+      var py = 50 + Math.sin(theta) * radius * 43;
+      var particle = document.createElement("span");
+      particle.className = "kl-intro-particle" + (i % 9 === 0 ? " kl-intro-glint" : "");
+      particle.style.setProperty("--px", px.toFixed(2) + "%");
+      particle.style.setProperty("--py", py.toFixed(2) + "%");
+      particle.style.setProperty("--size", (i % 9 === 0 ? 5.5 : 1.7 + ((i * 13) % 7) * .42).toFixed(2) + "px");
+      particle.style.setProperty("--drift-x", (((i * 19) % 55) - 27) + "px");
+      particle.style.setProperty("--drift-y", (-15 - ((i * 11) % 39)) + "px");
+      particle.style.setProperty("--delay", (.26 + ((i * 17) % 43) / 38).toFixed(2) + "s");
+      particle.style.setProperty("--length", (1.65 + ((i * 7) % 16) / 16).toFixed(2) + "s");
+      fragment.appendChild(particle);
+    }
+    dust.appendChild(fragment);
     var finished = false;
     function closeIntro() {
       if (finished) return;
       finished = true;
       document.documentElement.classList.remove("kl-intro-active", "kl-intro-pending");
-      try { sessionStorage.setItem("kl-intro-seen", "1"); } catch (_) {}
+      try { sessionStorage.setItem("kl-fairytale-intro-seen-v1", "1"); } catch (_) {}
     }
     splash.addEventListener("animationend", function (event) {
       if (event.target === splash && event.animationName === "kl-intro-exit") closeIntro();
@@ -28,18 +48,14 @@
         document.documentElement.classList.add("kl-intro-active");
       });
     });
-    setTimeout(closeIntro, 3600);
+    setTimeout(closeIntro, 4900);
   }, { once: true });
 })();
 </script></head><body><div class="kl-intro-splash" aria-hidden="true">
   <div class="kl-intro-center">
-    <span class="kl-intro-star" style="--x:6%;--y:18%;--size:22px;--delay:.1s"></span>
-    <span class="kl-intro-star" style="--x:88%;--y:21%;--size:12px;--delay:.5s"></span>
-    <span class="kl-intro-star" style="--x:21%;--y:70%;--size:13px;--delay:.25s"></span>
-    <span class="kl-intro-star" style="--x:77%;--y:77%;--size:20px;--delay:.4s"></span>
-    <span class="kl-intro-star" style="--x:90%;--y:62%;--size:10px;--delay:.85s"></span>
-    <span class="kl-intro-star" style="--x:12%;--y:51%;--size:10px;--delay:.65s"></span>
-    <span class="kl-intro-star" style="--x:69%;--y:8%;--size:9px;--delay:.9s"></span>
+    <div class="kl-intro-halo"></div>
+    <div class="kl-intro-swish"></div>
+    <div class="kl-intro-dust"></div>
     <img class="kl-intro-logo" src="images/kelci-logo-new.png" alt="">
     <p class="kl-intro-caption">MOMENTS, BEAUTIFULLY REMEMBERED</p>
   </div>
