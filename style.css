@@ -79,41 +79,61 @@ html{scroll-behavior:smooth}
 .inquiry-fallback{display:block;width:max-content;max-width:100%;margin:19px auto 0;padding-bottom:5px;border-bottom:1px solid currentColor;color:#302822;letter-spacing:.08em;text-transform:uppercase;font-size:11px;font-weight:600;text-align:center}
 .inquiry-submit:disabled{opacity:.72;cursor:wait}
 
-/* Elegant first-visit logo reveal. Only on the homepage; no JavaScript dependency
-   for hiding and no interaction blocking, with a reduced-motion fallback. */
+
+/* Soft first-visit sparkle intro; preview with ?sparkle=1. */
 .kl-intro-splash{display:none}
-html.kl-intro-play .kl-intro-splash{
+html.kl-intro-pending .kl-intro-splash{
   position:fixed;inset:0;z-index:9999;
-  display:grid;place-items:center;
-  background:#29251f;color:#f7f3ed;
-  pointer-events:none;
-  animation:kl-intro-exit 1.65s ease-in-out both;
+  display:grid;place-items:center;background:#29251f;color:#f7f3ed;
+  opacity:1;pointer-events:none;
 }
-.kl-intro-center{width:min(420px,92vw);height:min(460px,78vh);position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;}
-.kl-intro-logo{width:clamp(170px,27vw,245px);height:auto;object-fit:contain;filter:drop-shadow(0 3px 20px rgba(255,235,202,.15));animation:kl-intro-logo 1.3s ease-out both;}
-.kl-intro-caption{margin:8px 0 0;color:#d2c6b5;font:500 9px/1.5 "DM Sans",sans-serif;letter-spacing:.26em;text-align:center;animation:kl-intro-caption 1.45s ease both;}
-.kl-intro-star{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);opacity:0;animation:kl-intro-twinkle 1.05s ease-in-out var(--delay) 1 both;}
-.kl-intro-star::before,.kl-intro-star::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#eadac0;border-radius:100%;}
-.kl-intro-star::before{width:2px;height:100%;box-shadow:0 0 10px 1px rgba(255,231,183,.34);}
-.kl-intro-star::after{height:2px;width:100%;box-shadow:0 0 10px 1px rgba(255,231,183,.34);}
+html.kl-intro-active .kl-intro-splash{
+  animation:kl-intro-exit 2.65s ease-in-out both;
+}
+.kl-intro-center{
+  width:min(420px,92vw);height:min(460px,78vh);
+  position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;
+}
+.kl-intro-logo{
+  width:clamp(170px,27vw,245px);height:auto;object-fit:contain;
+  filter:drop-shadow(0 3px 20px rgba(255,235,202,.15));
+  opacity:0;
+}
+.kl-intro-caption{
+  margin:8px 0 0;color:#d2c6b5;
+  font:500 9px/1.5 "DM Sans",sans-serif;letter-spacing:.26em;text-align:center;opacity:0;
+}
+.kl-intro-star{
+  position:absolute;left:var(--x);top:var(--y);width:var(--size);
+  height:var(--size);opacity:0;
+}
+html.kl-intro-active .kl-intro-logo{animation:kl-intro-logo 2.15s ease-out both}
+html.kl-intro-active .kl-intro-caption{animation:kl-intro-caption 2.3s ease both}
+html.kl-intro-active .kl-intro-star{animation:kl-intro-twinkle 1.65s ease-in-out var(--delay) both}
+.kl-intro-star::before,.kl-intro-star::after{
+  content:"";position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);background:#eadac0;border-radius:100%;
+}
+.kl-intro-star::before{width:2px;height:100%;box-shadow:0 0 10px 1px rgba(255,231,183,.34)}
+.kl-intro-star::after{height:2px;width:100%;box-shadow:0 0 10px 1px rgba(255,231,183,.34)}
 @keyframes kl-intro-exit{
-  0%,65%{opacity:1;visibility:visible}
+  0%,72%{opacity:1;visibility:visible}
   100%{opacity:0;visibility:hidden}
 }
 @keyframes kl-intro-logo{
-  0%{opacity:0;transform:translateY(8px) scale(.94)}
-  35%,75%{opacity:1;transform:translateY(0) scale(1)}
-  100%{opacity:.94;transform:translateY(0) scale(1.025)}
+  0%{opacity:0;transform:translateY(12px) scale(.92)}
+  35%,85%{opacity:1;transform:translateY(0) scale(1)}
+  100%{opacity:1;transform:translateY(0) scale(1.025)}
 }
 @keyframes kl-intro-caption{
   0%,20%{opacity:0;transform:translateY(6px)}
-  45%,83%{opacity:1;transform:translateY(0)}
-  100%{opacity:.6}
+  45%,100%{opacity:1;transform:translateY(0)}
 }
 @keyframes kl-intro-twinkle{
   0%,100%{opacity:0;transform:scale(.45) rotate(0)}
-  42%{opacity:.8;transform:scale(1.06) rotate(45deg)}
+  45%{opacity:.88;transform:scale(1.06) rotate(45deg)}
 }
 @media (prefers-reduced-motion:reduce){
- html.kl-intro-play .kl-intro-splash{display:none}
+  html.kl-intro-pending .kl-intro-splash,
+  html.kl-intro-active .kl-intro-splash{display:none}
 }
